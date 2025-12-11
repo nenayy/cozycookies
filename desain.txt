@@ -1,0 +1,254 @@
+Oke! Kita ubah seluruh struktur dan konsep aplikasinya dari Toko Martabak Lezatt 🍫 menjadi Toko Roti & Cookies Manis 🍪 — “SweetBite Bakery”.
+Desain dan sistemnya tetap sama (PHP + MySQL + Bootstrap 5), tapi disesuaikan dengan produk roti dan cookies berbagai rasa.
+
+
+---
+
+🧁 Desain Aplikasi “SweetBite Bakery”
+
+
+---
+
+📂 Struktur Folder
+
+C:\xampp\htdocs\roti_cookies
+│── index.php             -> Halaman utama / landing
+│── user/
+│   │── menu.php
+│   │── order.php
+│   │── checkout.php
+│   │── login.php
+│   │── register.php
+│── admin/
+│   │── login.php
+│   │── dashboard.php
+│   │── pesanan.php
+│   │── produk.php
+│── assets/
+    │── css/              -> Bootstrap 5 & custom style
+    │── js/               -> Script interaktif
+    │── img/              -> roti1.jpg, cookies1.jpg, cookies2.jpg, cookies3.jpg
+
+
+---
+
+🎨 Layout Desain
+
+1. Landing Page (index.php)
+
+Header/Navbar
+
+Logo: SweetBite Bakery
+
+Menu: Home, Menu Produk, Pesan Sekarang, Login
+
+
+Hero Section
+
+Gambar  cookies (full width, roti1.jpg)
+
+Teks: “SweetBite – Fresh Baked, Sweetly Made!”
+
+Tombol: Pesan Sekarang → ke user/menu.php
+
+
+Highlight Produk (Grid Bootstrap 4 kolom)
+
+Cookies Coklat Chip (cookies 1.jpg)
+
+Cookies Red Velvet (cookies 2.jpg)
+
+Cookies Matcha (cookies 3.jpg)
+
+Cookies Biscoff (cookies 4.jpg)
+
+
+
+Footer
+
+Kontak, alamat toko, dan media sosial
+
+
+
+---
+
+2. Halaman Menu User (user/menu.php)
+
+Grid Produk (Bootstrap Card)
+
+Gambar produk
+
+Nama: Cookies Choco Chip
+
+Harga: Rp 10.000
+
+Tombol: Pesan Sekarang → ke user/order.php
+
+
+
+---
+
+3. Halaman Pemesanan (user/order.php)
+
+Form Pemesanan
+
+Nama Lengkap
+
+Alamat Pengiriman
+
+Nomor HP
+
+Pilih Produk (dropdown: Cookies Choco Chip, Red Velvet, Matcha, Roti Keju, Roti Coklat)
+
+Jumlah
+
+Catatan (opsional)
+
+Tombol: Checkout
+
+
+
+---
+
+4. Halaman Checkout (user/checkout.php)
+
+Ringkasan pesanan (produk, jumlah, total harga)
+
+Pilih metode pembayaran (COD / Transfer Bank / E-Wallet)
+
+Tombol Konfirmasi Pesanan
+
+
+
+---
+
+5. Login & Register (user/login.php & register.php)
+
+Login
+
+Input: Email & Password (MD5 di database)
+
+Tombol: Login
+
+
+Register
+
+Nama, Email, Password, Konfirmasi Password
+
+
+
+---
+
+6. Admin Login (admin/login.php)
+
+Input: Username, Password (MD5)
+
+Tombol: Login
+
+Setelah sukses → admin/dashboard.php
+
+
+
+---
+
+7. Dashboard Admin (admin/dashboard.php)
+
+Sidebar Menu
+
+Dashboard
+
+Kelola Produk
+
+Data Pesanan
+
+Logout
+
+
+Main Content
+
+Statistik:
+
+Jumlah Pesanan Hari Ini
+
+Total Produk
+
+Pesanan Pending / Selesai
+
+
+
+
+---
+
+8. Kelola Produk (admin/produk.php)
+
+Tabel Produk:
+
+No	Nama Produk	Harga	Gambar	Aksi
+
+1	Cookies Coklat Chip	Rp 10.000	cookies1.jpg	Edit / Hapus
+
+
+Tombol: Tambah Produk Baru
+Form Tambah:
+
+Nama Produk
+
+Harga
+
+Upload Gambar
+
+Simpan
+
+
+
+---
+
+9. Kelola Pesanan (admin/pesanan.php)
+
+Tabel Pesanan:
+
+ID	Nama Pemesan	Produk	Jumlah	Total	Status	Aksi
+
+12	Nena	Cookies Matcha	3	Rp 30.000	Pending	Ubah Status
+
+
+Aksi: Update status jadi Diproses / Dikirim / Selesai
+
+
+---
+
+🗄 Struktur Database (MySQL: sweetbite_db)
+
+Tabel users
+
+| id | nama | email | password (MD5) | role (user/admin) |
+
+Tabel produk
+
+| id | nama_produk | harga | gambar |
+
+Tabel pesanan
+
+| id | user_id | produk_id | jumlah | alamat | no_hp | total | status |
+
+
+---
+
+📌 Catatan
+
+Desain full responsive (Bootstrap 5)
+
+Produk bisa berupa cookies & roti dengan banyak rasa
+
+Password disimpan dengan MD5 hash
+
+Admin mengelola produk dan pesanan dari dashboard
+
+User bisa memesan tanpa harus login dulu (opsional)
+
+
+
+---
+
+Mau saya tambahkan bagian daftar rasa cookies dan roti (misalnya buat dropdown pilihan di order form + data produk admin)?
+Biar sistemnya lengkap dengan contoh data produknya juga.
