@@ -2,7 +2,7 @@
 $servername = "localhost";
 $username = "root";
 $password = "";
-$dbname = "dbcozycookies";
+$dbname = "toko";
 
 // Create connection to MySQL server
 $conn_server = new mysqli($servername, $username, $password);
